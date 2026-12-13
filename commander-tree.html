@@ -91,71 +91,14 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:17px/1
 <div id="info" aria-live="polite"></div>
 
 <style>
-#hero{position:absolute;right:0;top:170px;width:612px;height:730px;overflow:visible}
+#hero{position:absolute;right:-10px;top:140px;height:760px;width:auto;--m:linear-gradient(to right,transparent 0%,#000 38%),linear-gradient(to left,transparent 0%,#000 14%),linear-gradient(to bottom,transparent 0%,#000 20%),linear-gradient(to top,transparent 0%,#000 26%);-webkit-mask-image:var(--m);mask-image:var(--m);-webkit-mask-composite:source-in;mask-composite:intersect;filter:saturate(.9) brightness(.92)}
+#heroglow{position:absolute;right:0;top:64px;width:760px;height:836px;background:radial-gradient(ellipse 55% 50% at 60% 55%,rgba(122,63,192,.35),transparent 70%);pointer-events:none}
 #name{position:absolute;right:60px;top:92px;text-align:left;display:flex;gap:18px;align-items:center}
 #name h1{margin:0;font:700 40px/1 Cinzel,Georgia,serif;letter-spacing:.04em}
 #name div div{color:#b9aec4;font-size:22px;margin-top:6px}
 #name .ar{font-size:34px;color:#cfc6d8}
 </style>
-<svg id="hero" viewBox="0 0 700 836" aria-label="Illustrated armored knight with a banner">
-<defs>
-<radialGradient id="smoke" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#7a3fc0" stop-opacity=".55"/><stop offset="1" stop-color="#7a3fc0" stop-opacity="0"/></radialGradient>
-<radialGradient id="fireglow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff7a1c" stop-opacity=".55"/><stop offset="1" stop-color="#ff7a1c" stop-opacity="0"/></radialGradient>
-<linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9d3e6"/><stop offset=".35" stop-color="#8a83a0"/><stop offset=".7" stop-color="#3b3550"/><stop offset="1" stop-color="#1b1726"/></linearGradient>
-<linearGradient id="steelR" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8b0cc"/><stop offset=".4" stop-color="#5f587a"/><stop offset="1" stop-color="#16121f"/></linearGradient>
-<linearGradient id="cloth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b1a12"/><stop offset="1" stop-color="#2a0806"/></linearGradient>
-<linearGradient id="cape" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a0c2e"/><stop offset=".5" stop-color="#43174a"/><stop offset="1" stop-color="#1a0820"/></linearGradient>
-<linearGradient id="flag" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a1c10"/><stop offset=".6" stop-color="#a8301a"/><stop offset="1" stop-color="#4a0d07"/></linearGradient>
-<filter id="blur30"><feGaussianBlur stdDeviation="30"/></filter>
-<filter id="blur6"><feGaussianBlur stdDeviation="6"/></filter>
-<linearGradient id="fadeB" x1="0" y1="0" x2="0" y2="1"><stop offset=".72" stop-color="#07050b" stop-opacity="0"/><stop offset="1" stop-color="#07050b"/></linearGradient>
-<linearGradient id="fadeL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0d0814"/><stop offset=".22" stop-color="#0d0814" stop-opacity="0"/></linearGradient>
-</defs>
-<g filter="url(#blur30)">
-<ellipse cx="380" cy="380" rx="260" ry="300" fill="url(#smoke)"/>
-<ellipse cx="520" cy="250" rx="140" ry="180" fill="url(#smoke)"/>
-<ellipse cx="190" cy="560" rx="150" ry="120" fill="url(#fireglow)"/>
-</g>
-<!-- banner pole + flag -->
-<rect x="560" y="70" width="12" height="766" fill="#2a1d14"/>
-<circle cx="566" cy="64" r="12" fill="#c9962e"/>
-<path d="M572 96 C620 86 650 112 690 100 L700 104 L700 330 C664 344 630 318 590 330 L572 336 Z" fill="url(#flag)"/>
-<path d="M572 96 C620 86 650 112 690 100 L700 104 L700 330 C664 344 630 318 590 330 L572 336 Z" fill="none" stroke="#e0a83a" stroke-width="3" opacity=".7"/>
-<g transform="translate(636 214)" fill="#e9c46a"><path d="M0 -62 L6 -14 L0 30 L-6 -14Z"/><rect x="-22" y="-20" width="44" height="7" rx="3"/><circle cx="0" cy="-2" r="34" fill="none" stroke="#e9c46a" stroke-width="4"/></g>
-<!-- cape -->
-<path d="M120 380 C140 300 220 260 350 258 C480 260 560 300 580 380 L640 836 L60 836 Z" fill="url(#cape)"/>
-<!-- body/tabard -->
-<path d="M200 470 C210 420 260 396 350 394 C440 396 490 420 500 470 L540 836 L160 836 Z" fill="url(#steelR)"/>
-<path d="M262 470 L438 470 L470 836 L230 836 Z" fill="url(#cloth)"/>
-<path d="M262 470 L438 470 L470 836 L230 836 Z" fill="none" stroke="#c9962e" stroke-width="4"/>
-<g transform="translate(350 610)"><circle r="54" fill="none" stroke="#e9c46a" stroke-width="5"/><path d="M0 -70 L8 -10 L0 60 L-8 -10Z" fill="#e9c46a"/><rect x="-30" y="-24" width="60" height="9" rx="4" fill="#e9c46a"/></g>
-<!-- breastplate ridge -->
-<path d="M350 400 L350 470" stroke="#e6e0f2" stroke-width="3" opacity=".6"/>
-<!-- pauldrons -->
-<g>
-<path d="M120 430 C112 370 160 318 238 318 C280 318 300 340 302 372 C250 380 200 410 168 470 Z" fill="url(#steel)"/>
-<path d="M112 470 C110 430 140 400 180 392 C170 420 166 450 168 490 Z" fill="url(#steel)" opacity=".95"/>
-<path d="M120 430 C112 370 160 318 238 318" fill="none" stroke="#ffb25a" stroke-width="4" opacity=".85"/>
-<path d="M580 430 C588 370 540 318 462 318 C420 318 400 340 398 372 C450 380 500 410 532 470 Z" fill="url(#steelR)"/>
-<path d="M588 470 C590 430 560 400 520 392 C530 420 534 450 532 490 Z" fill="url(#steelR)"/>
-<g fill="#c9962e"><circle cx="200" cy="360" r="5"/><circle cx="240" cy="346" r="5"/><circle cx="500" cy="360" r="5"/><circle cx="460" cy="346" r="5"/></g>
-</g>
-<!-- gorget -->
-<path d="M282 330 C300 312 400 312 418 330 L426 392 C400 406 300 406 274 392 Z" fill="url(#steel)"/>
-<path d="M278 360 C310 372 390 372 422 360" stroke="#1b1726" stroke-width="4" fill="none"/>
-<!-- helmet -->
-<path d="M268 190 C268 120 304 84 350 84 C396 84 432 120 432 190 L432 300 C432 326 400 342 350 342 C300 342 268 326 268 300 Z" fill="url(#steel)"/>
-<path d="M350 84 L350 342" stroke="#efe9fa" stroke-width="3" opacity=".55"/>
-<path d="M282 206 L418 206 L414 224 L286 224 Z" fill="#0b0810"/>
-<path d="M300 216 L400 216" stroke="#ff8a2a" stroke-width="3" filter="url(#blur6)" opacity=".9"/>
-<g fill="#0b0810"><rect x="300" y="250" width="8" height="40" rx="3"/><rect x="318" y="254" width="8" height="44" rx="3"/><rect x="374" y="254" width="8" height="44" rx="3"/><rect x="392" y="250" width="8" height="40" rx="3"/></g>
-<path d="M268 190 C268 120 304 84 350 84" fill="none" stroke="#ffb25a" stroke-width="4" opacity=".9"/>
-<!-- crest -->
-<path d="M346 84 C340 40 372 6 420 2 C400 26 396 52 404 84 Z" fill="#8f1e10"/>
-<path d="M346 84 C340 40 372 6 420 2" fill="none" stroke="#ff8a2a" stroke-width="3" opacity=".8"/>
-<rect width="700" height="836" fill="url(#fadeB)"/>
-
-</svg>
+<div id="heroglow"></div><img id="hero" src="images/commander-knight.jpg" alt="Armored Inquisitor warrior with a sword">
 <div id="name"><span class="ar">‹</span><svg width="58" height="58" viewBox="0 0 200 200" id="nameIcon"></svg><div><h1>The Inquisitor</h1><div>Warrior · Commander · level 16</div></div><span class="ar">›</span></div>
 
 <style>
